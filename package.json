@@ -1,0 +1,210 @@
+{
+  "name": "leetcode-solver",
+  "displayName": "LeetCode Solver",
+  "description": "Solve LeetCode problems directly in VS Code — browse, submit, view hints & discussions, and save solutions locally.",
+  "version": "1.0.1",
+  "publisher": "abhishek",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "algorithm"
+  ],
+  "activationEvents": [
+    "onView:leetcodeProblems"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "leetcode-container",
+          "title": "LeetCode",
+          "icon": "media/leetcode-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "leetcode-container": [
+        {
+          "id": "leetcodeProblems",
+          "name": "Problems"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "leetcode.signin",
+        "title": "LeetCode: Sign In",
+        "icon": "$(key)"
+      },
+      {
+        "command": "leetcode.signout",
+        "title": "LeetCode: Sign Out",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "leetcode.fetchProblems",
+        "title": "LeetCode: Refresh Problems",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "leetcode.showProblem",
+        "title": "LeetCode: Show Problem"
+      },
+      {
+        "command": "leetcode.showPOTD",
+        "title": "LeetCode: Problem of the Day",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "leetcode.submit",
+        "title": "LeetCode: Submit Solution",
+        "icon": "$(play)"
+      },
+      {
+        "command": "leetcode.test",
+        "title": "LeetCode: Run Test Cases",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "leetcode.showHints",
+        "title": "LeetCode: Show Hints",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "leetcode.showDiscussions",
+        "title": "LeetCode: Show Discussions",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "leetcode.saveLocally",
+        "title": "LeetCode: Save Solution Locally",
+        "icon": "$(save)"
+      },
+      {
+        "command": "leetcode.filterByDifficulty",
+        "title": "LeetCode: Filter by Difficulty",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "leetcode.searchProblem",
+        "title": "LeetCode: Search Problem",
+        "icon": "$(search)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "leetcode.fetchProblems",
+          "when": "view == leetcodeProblems",
+          "group": "navigation@1"
+        },
+        {
+          "command": "leetcode.filterByDifficulty",
+          "when": "view == leetcodeProblems",
+          "group": "navigation@2"
+        },
+        {
+          "command": "leetcode.searchProblem",
+          "when": "view == leetcodeProblems",
+          "group": "navigation@3"
+        },
+        {
+          "command": "leetcode.showPOTD",
+          "when": "view == leetcodeProblems",
+          "group": "navigation@4"
+        },
+        {
+          "command": "leetcode.signin",
+          "when": "view == leetcodeProblems && !leetcode.isSignedIn",
+          "group": "navigation@5"
+        },
+        {
+          "command": "leetcode.signout",
+          "when": "view == leetcodeProblems && leetcode.isSignedIn",
+          "group": "navigation@5"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "leetcode.submit",
+          "when": "resourceFilename =~ /^\\d{4}-/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "leetcode.test",
+          "when": "resourceFilename =~ /^\\d{4}-/",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "leetcode.submit",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      },
+      {
+        "command": "leetcode.test",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t"
+      }
+    ],
+    "configuration": {
+      "title": "LeetCode Solver",
+      "properties": {
+        "leetcode.defaultLanguage": {
+          "type": "string",
+          "default": "java",
+          "enum": [
+            "java",
+            "python3",
+            "python",
+            "cpp",
+            "c",
+            "csharp",
+            "javascript",
+            "typescript",
+            "golang",
+            "rust",
+            "swift",
+            "kotlin",
+            "scala",
+            "ruby",
+            "php"
+          ],
+          "description": "Default programming language for LeetCode solutions."
+        },
+        "leetcode.saveDirectory": {
+          "type": "string",
+          "default": "leetcode-solutions",
+          "description": "Directory name (relative to workspace root) where solutions are saved."
+        },
+        "leetcode.showPOTDOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Problem of the Day in the status bar on startup."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "rm -rf out && npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {}
+}
